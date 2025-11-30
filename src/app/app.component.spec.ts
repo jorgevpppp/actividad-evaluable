@@ -2,9 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppComponent],
+      imports: [AppComponent]  // Standalone component
     }).compileComponents();
   });
 
@@ -14,16 +15,11 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'actividad-evaluable' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('actividad-evaluable');
-  });
-
-  it('should render title', () => {
+  it('should render DatosComponent inside', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, actividad-evaluable');
+    // Buscamos el selector <app-datos>
+    expect(compiled.querySelector('app-datos')).not.toBeNull();
   });
 });
